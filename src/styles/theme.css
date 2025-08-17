@@ -29,6 +29,7 @@
   /* Shadows & Effects */
   --shadow-sm: 0 2px 8px rgba(44, 62, 80, 0.08);
   --shadow: 0 4px 16px rgba(44, 62, 80, 0.12);
+  --shadow-md: 0 6px 24px rgba(44, 62, 80, 0.14);
   --shadow-lg: 0 8px 32px rgba(44, 62, 80, 0.16);
   --shadow-xl: 0 12px 48px rgba(44, 62, 80, 0.20);
   

@@ -81,6 +81,7 @@
   font-size: 0.95rem;
 }
 
+/* Enhanced Input Styling with Validation States */
 .form-group input {
   border: 2px solid var(--accent-light);
   border-radius: 12px;
@@ -89,12 +90,19 @@
   transition: all 0.3s ease;
   background: var(--white);
   font-family: inherit;
+  position: relative;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+  transform: translateY(-1px);
+}
+
+.form-group input:hover:not(:focus) {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .form-group input::placeholder {
@@ -102,6 +110,202 @@
   opacity: 0.7;
 }
 
+/* Enhanced Input States */
+.form-group input.touched {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.form-group input.error {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+  background: rgba(253, 236, 234, 0.95);
+  animation: shake 0.5s ease-in-out;
+}
+
+.form-group input.success {
+  border-color: #27ae60;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+  background: rgba(231, 247, 238, 0.95);
+}
+
+.form-group input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: rgba(245, 245, 245, 0.8);
+  border-color: rgba(45, 90, 39, 0.1);
+}
+
+/* Input Wrapper for Icons */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding-right: 60px; /* Increased space for icons */
+}
+
+/* Password input specific styling */
+.input-wrapper input[type="password"],
+.input-wrapper input[type="text"][name="password"] {
+  padding-right: 80px; /* Extra space for password toggle button */
+}
+
+/* Password Toggle Button */
+.password-toggle {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  color: var(--text-light);
+  opacity: 0.7;
+  z-index: 3;
+}
+
+.password-toggle:hover {
+  opacity: 1;
+  background: rgba(45, 90, 39, 0.1);
+  color: var(--primary);
+}
+
+.password-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(45, 90, 39, 0.2);
+}
+
+/* Success and Error Icons */
+.success-checkmark {
+  position: absolute;
+  right: 50px; /* Positioned to the left of the right edge */
+  font-size: 1rem;
+  color: #27ae60;
+  animation: checkmarkAppear 0.3s ease-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.error-icon {
+  position: absolute;
+  right: 50px; /* Positioned to the left of the right edge */
+  font-size: 1rem;
+  color: #e74c3c;
+  animation: errorAppear 0.3s ease-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Special positioning for password field icons */
+.input-wrapper:has(input[type="password"]) .success-checkmark,
+.input-wrapper:has(input[type="text"][name="password"]) .success-checkmark {
+  right: 60px; /* Further left for password fields */
+}
+
+.input-wrapper:has(input[type="password"]) .error-icon,
+.input-wrapper:has(input[type="text"][name="password"]) .error-icon {
+  right: 60px; /* Further left for password fields */
+}
+
+/* Fallback for browsers that don't support :has() */
+.password-field .success-checkmark,
+.password-field .error-icon {
+  right: 60px !important;
+}
+
+/* Success and Error Messages */
+.success-message {
+  color: #27ae60;
+  font-size: 0.8rem;
+  margin-left: 4px;
+  animation: slideInUp 0.3s ease-out;
+  font-weight: 500;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  margin-left: 4px;
+  animation: shake 0.5s ease-in-out;
+  font-weight: 500;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.strength-bar {
+  height: 4px;
+  flex: 1;
+  background: rgba(45, 90, 39, 0.2);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.strength-bar.weak {
+  background: #e74c3c;
+  box-shadow: 0 0 4px rgba(231, 76, 60, 0.3);
+}
+
+.strength-bar.medium {
+  background: #f39c12;
+  box-shadow: 0 0 4px rgba(243, 156, 18, 0.3);
+}
+
+.strength-bar.strong {
+  background: #f1c40f;
+  box-shadow: 0 0 4px rgba(241, 196, 15, 0.3);
+}
+
+.strength-bar.very-strong {
+  background: #27ae60;
+  box-shadow: 0 0 4px rgba(39, 174, 96, 0.3);
+}
+
+.strength-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  min-width: 80px;
+  text-align: right;
+  transition: all 0.3s ease;
+}
+
+.strength-text.strength-0 {
+  color: var(--text-light);
+}
+
+.strength-text.strength-1 {
+  color: #e74c3c;
+}
+
+.strength-text.strength-2 {
+  color: #f39c12;
+}
+
+.strength-text.strength-3 {
+  color: #f1c40f;
+}
+
+.strength-text.strength-4 {
+  color: #27ae60;
+}
+
+/* Enhanced Button Styling */
 .btn-auth {
   background: var(--gradient);
   color: var(--white);
@@ -112,13 +316,40 @@
   transition: all 0.3s ease;
   box-shadow: var(--shadow);
   margin-top: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
 }
 
-.btn-auth:hover {
+.btn-auth:hover:not(:disabled) {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
 
+.btn-auth:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+/* Enhanced Message Styling */
 .auth-message {
   margin-top: 24px;
   padding: 16px 24px;
@@ -131,10 +362,64 @@
   border: 2px solid #bde6cd;
 }
 
-.auth-message:contains('Failed') {
+.auth-message.error {
   background: rgba(253, 236, 234, 0.9);
   color: #b42318;
   border-color: #f8c8c3;
+}
+
+/* Enhanced Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes checkmarkAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-45deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes errorAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(45deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Responsive Design */
@@ -155,6 +440,17 @@
   .auth-icon {
     font-size: 2.5rem;
   }
+  
+  .password-strength {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .strength-text {
+    min-width: auto;
+    text-align: left;
+  }
 }
 
 @media (max-width: 480px) {
@@ -173,5 +469,348 @@
   .btn-auth {
     padding: 14px 24px;
     font-size: 1rem;
+  }
+  
+  .form-group input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  
+  .strength-text {
+    font-size: 0.7rem;
+    min-width: 70px;
+  }
+}
+
+/* Signup Page Specific Styles */
+.signup-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 480px;
+  z-index: 1;
+  position: relative;
+}
+
+.signup-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 247, 250, 0.9) 100%);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  box-shadow: 
+    0 25px 50px rgba(44, 62, 80, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  animation: slideInUp 0.8s ease-out;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  padding-top: 0;
+}
+
+.signup-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 35px 70px rgba(44, 62, 80, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.signup-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+  position: relative;
+  z-index: 2;
+}
+
+.signup-icon {
+  display: flex;
+  justify-content: center;
+}
+
+.signup-form {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  position: relative;
+  z-index: 2;
+}
+
+/* Verify Button Styles */
+.verify-button {
+  position: absolute;
+  right: var(--space-3);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  color: white;
+  border: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.verify-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+.verify-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* OTP Verification Styles */
+.verify-otp-button {
+  position: absolute;
+  right: var(--space-3);
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: white;
+  border: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.verify-otp-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.verify-otp-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.otp-help-text {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin: var(--space-1) 0 0 0;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Signup Button */
+.btn-signup {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  color: white;
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.btn-signup:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(230, 126, 34, 0.4);
+}
+
+.btn-signup:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Login Redirect */
+.login-redirect {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.login-redirect p {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.login-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  margin-left: var(--space-1);
+}
+
+.login-link:hover {
+  color: var(--accent-dark);
+  background: rgba(230, 126, 34, 0.1);
+}
+
+/* Signup Message */
+.signup-message {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-weight: 500;
+  animation: slideInUp 0.5s ease-out;
+  position: relative;
+  z-index: 2;
+  font-size: 0.9rem;
+}
+
+.signup-message.success {
+  background: rgba(231, 247, 238, 0.9);
+  color: #0f7b3e;
+  border: 2px solid #bde6cd;
+}
+
+.signup-message.error {
+  background: rgba(253, 236, 234, 0.9);
+  color: #b42318;
+  border: 2px solid #f8c8c3;
+}
+
+/* Enhanced Input Wrapper for Verify Buttons */
+.input-wrapper:has(.verify-button) input,
+.input-wrapper:has(.verify-otp-button) input {
+  padding-right: 80px; /* Space for verify button */
+}
+
+/* Responsive Design for Signup */
+@media (max-width: 768px) {
+  .signup-page {
+    padding: var(--space-3);
+  }
+  
+  .signup-card {
+    padding: var(--space-6) var(--space-5);
+    padding-top: 0;
+  }
+  
+  .signup-container {
+    max-width: 450px;
+  }
+  
+  .verify-button,
+  .verify-otp-button {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+  }
+  
+  .input-wrapper:has(.verify-button) input,
+  .input-wrapper:has(.verify-otp-button) input {
+    padding-right: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-container {
+    max-width: 380px;
+  }
+  
+  .signup-card {
+    padding: var(--space-5) var(--space-4);
+    padding-top: 0;
+  }
+  
+  .signup-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .signup-header p {
+    font-size: 0.9rem;
+  }
+  
+  .btn-signup,
+  .btn-google {
+    padding: var(--space-3) var(--space-5);
+    font-size: 0.95rem;
+  }
+  
+  .verify-button,
+  .verify-otp-button {
+    padding: var(--space-1);
+    font-size: 0.7rem;
+  }
+  
+  .input-wrapper:has(.verify-button) input,
+  .input-wrapper:has(.verify-otp-button) input {
+    padding-right: 60px;
+  }
+}
+
+@media (max-width: 360px) {
+  .signup-card {
+    padding: var(--space-4) var(--space-3);
+    padding-top: 0;
+  }
+  
+  .signup-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .verify-button,
+  .verify-otp-button {
+    font-size: 0.65rem;
+    padding: var(--space-1);
+  }
+  
+  .input-wrapper:has(.verify-button) input,
+  .input-wrapper:has(.verify-otp-button) input {
+    padding-right: 55px;
+  }
+}
+
+/* Large Screen Enhancements */
+@media (min-width: 1200px) {
+  .signup-container {
+    max-width: 520px;
+  }
+  
+  .signup-card {
+    padding: var(--space-10);
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 1600px) {
+  .signup-container {
+    max-width: 560px;
+  }
+  
+  .signup-card {
+    padding: var(--space-12);
+    padding-top: 0;
   }
 }

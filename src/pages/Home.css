@@ -764,6 +764,10 @@
   .feature-icon {
     font-size: 1.3rem;
   }
+
+  .home .floating-circle {
+    display: none;
+  }
 }
 
 /* Large Screen Responsiveness */

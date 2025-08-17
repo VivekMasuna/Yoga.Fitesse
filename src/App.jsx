@@ -21,11 +21,11 @@ export default function App() {
           {/* <Route path="/gallery/new" element={<GalleryNew />} /> */}
           <Route path="/contact" element={<Contact />} />
           {/* <Route path="/dashboard" element={<Dashboard />} /> */}
-          {/* <Route path="/signup" element={<Signup />} /> */}
+          <Route path="/signup" element={<Signup />} />
           {/* <Route path="/verify" element={<Verify />} /> */}
           <Route path="/login" element={<Login />} />
-          {/* <Route path="/forgot" element={<Forgot />} /> */}
-          {/* <Route path="/reset/:token" element={<Reset />} /> */}
+          <Route path="/forgot" element={<Forgot />} />
+          <Route path="/reset/:token" element={<Reset />} />
           {/* <Route path="/admin/login" element={<AdminLogin />} /> */}
           {/* <Route path="/admin/request" element={<AdminRequest />} /> */}
           {/* <Route path="/admin/dashboard" element={<AdminDashboard />} /> */}
